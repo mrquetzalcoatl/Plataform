@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://dyitjqg2eqnro"]
+
+[ext_resource type="Texture2D" uid="uid://ds32loly6kspi" path="res://recursos/sprites/slime_green.png" id="1_4k4cl"]
+[ext_resource type="Script" path="res://recursos/Scrip/slime.gd" id="1_t0ay8"]
+[ext_resource type="PackedScene" uid="uid://igonkojermdb" path="res://recursos/Ecenas/ell_izone.tscn" id="2_4gtt6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emrbr"]
+atlas = ExtResource("1_4k4cl")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qrbp"]
+atlas = ExtResource("1_4k4cl")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6bs4"]
+atlas = ExtResource("1_4k4cl")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ibl3"]
+atlas = ExtResource("1_4k4cl")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ieus1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emrbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qrbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6bs4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ibl3")
+}],
+"loop": true,
+"name": &"idle ",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmj4v"]
+size = Vector2(8, 12)
+
+[node name="Slime" type="Node2D"]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(0, 1)
+script = ExtResource("1_t0ay8")
+
+[node name="airon" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -14)
+sprite_frames = SubResource("SpriteFrames_ieus1")
+animation = &"idle "
+autoplay = "idle "
+frame_progress = 0.911227
+flip_h = true
+
+[node name="EllIzone" parent="." instance=ExtResource("2_4gtt6")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EllIzone"]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(1, -8)
+shape = SubResource("RectangleShape2D_kmj4v")
+
+[node name="RayCastRigth" type="RayCast2D" parent="."]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(0, -8)
+target_position = Vector2(11, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(0, -8)
+target_position = Vector2(-9, 0)
